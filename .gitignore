@@ -1,0 +1,36 @@
+# Ignore Python, virtual environments, caches, and build artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# Ignore Blender user files, backups, renders, and built extension archives
+*.blend
+*.blend1
+*.blend2
+*.zip
+renders/
+tmp/
+
+# Ignore runtime secrets, bridge descriptors, and logs
+bridge_connection.json
+*.token
+*.log
+.env
+.env.*
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

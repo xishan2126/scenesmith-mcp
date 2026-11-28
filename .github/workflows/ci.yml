@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff pytest pyyaml pydantic "mcp>=2.0.0,<3.0.0"
+          pip install --no-deps -e ./mcp-server
+      - name: Lint with ruff
+        run: ruff check addon mcp-server scripts tests
+      - name: Validate 94 Agent Skills
+        run: python scripts/validate_skills.py
+      - name: Validate tool catalog alignment
+        run: python scripts/validate_tool_catalog.py
+      - name: Run unit and integration tests
+        run: pytest tests/unit tests/integration/test_bridge_roundtrip.py tests/integration/test_mcp_stdio_handshake.py

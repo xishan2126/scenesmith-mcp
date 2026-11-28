@@ -1,0 +1,26 @@
+schema_version = "1.0.0"
+
+id = "scenesmith_mcp"
+version = "0.1.0"
+name = "SceneSmith MCP"
+tagline = "Local authenticated MCP bridge for typed Blender workflows"
+maintainer = "SceneSmith Contributors"
+type = "add-on"
+
+# Lowest Blender version directly verified by automated tests in this release.
+blender_version_min = "5.2.0"
+
+tags = ["3D View", "Scene", "Import-Export"]
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+
+copyright = [
+  "2026 SceneSmith Contributors",
+]
+
+[permissions]
+network = "Localhost-only loopback socket for the local MCP server"
+files = "Read and write user-selected textures, renders, and exports"
+clipboard = "Copy safe MCP config and diagnostics without secrets"

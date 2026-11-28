@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "scenesmith": {
+      "command": "python",
+      "args": [
+        "-m",
+        "scenesmith_mcp.server"
+      ],
+      "env": {}
+    }
+  }
+}

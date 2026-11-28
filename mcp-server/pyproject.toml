@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scenesmith-mcp"
+version = "0.1.0"
+description = "Local stdio MCP server for the SceneSmith Blender extension."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "GPL-3.0-or-later" }
+dependencies = [
+  "mcp>=2.0.0,<3.0.0",
+  "pydantic>=2.0.0,<3.0.0",
+]
+
+[project.scripts]
+scenesmith-mcp = "scenesmith_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
