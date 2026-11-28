@@ -53,7 +53,7 @@ See [examples/example_mcp_config.json](examples/example_mcp_config.json):
 ### 4. First Connection Check (Read-Only)
 1. Call `scenesmith.ping` to confirm Blender version and protocol `1.0`.
 2. Call `scenesmith.get_capabilities` and `scenesmith.get_scene_summary`.
-3. Review [examples/sample_scene_checklist.md](examples/sample_scene_checklist.md) and [examples/demo_workflows/](examples/demo_workflows/).
+3. Follow the complete [Step-by-Step Tutorial](TUTORIAL.md), [examples/sample_scene_checklist.md](examples/sample_scene_checklist.md), and [examples/demo_workflows/](examples/demo_workflows/).
 
 ## 94-Skill Catalogue
 
