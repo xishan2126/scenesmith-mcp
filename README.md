@@ -12,6 +12,31 @@ A security-conscious, third-party Blender extension, local stdio MCP server, and
 - **Authenticated Loopback Bridge (`127.0.0.1`)** using an ephemeral port, per-session random bearer token, bounded JSON frames, and `bpy.app.timers` main-thread execution (zero `bpy` calls from background threads).
 - **Dry-Run & Confirmation Tokens:** Deletions, modifier applies, vertex merges, renames, collection reorganizations, renders, and file overwrites require dry-run preview and a state-bound `confirm_token`.
 
+## Benefits
+
+- **Safe by Default:** Zero `eval`, `exec`, shell execution, or arbitrary Python traversal—every action maps to an allowlisted, Pydantic-validated handler.
+- **Main-Thread Blender Stability:** Loopback socket I/O is polled by `bpy.app.timers` on Blender's main thread with per-tick work limits, avoiding unsafe background-thread `bpy` calls.
+- **Local Privacy & Zero Telemetry:** No cloud accounts, external API calls, or binary file uploads; `get_project_dependencies` returns path/status metadata only, and logs redact bearer tokens.
+- **Granular Capability Gates:** Toggle `allow_modeling`, `allow_rendering`, `allow_export`, and `allow_destructive` directly in add-on preferences at any time.
+- **State-Bound Protection:** 120-second single-use confirmation tokens bind to the active session, exact arguments, and current scene fingerprint (`SCENE_STATE_CHANGED` rejects stale commits).
+- **Predictable Workflows:** 94 Agent Skills teach AI assistants to inspect before mutating, validate parameter ranges, verify outputs on disk, and give honest manual Blender UI instructions for unsupported steps.
+
+## Use Cases
+
+- **Game Asset Preparation:** Audit topology and non-unit scale, unwrap and pack UVs, check `GAME_EXPORT` preflight, and export verified `.glb`/`.gltf` or `.fbx` files.
+- **Product Visualization & Lookdev:** Build primitive blockouts, dial calibrated `METAL`/`GLASS`/`PLASTIC`/`FABRIC` Principled shaders and `PBR_COLOR_VARIANT` colorways, configure 3-point/studio lighting, set up `AgX` or transparent `PNG` renders, and verify outputs.
+- **3D Printing & Fabrication:** Verify watertight manifoldness (`0` non-manifold edges) and outward normals via `audit_mesh` + `PRINT_3D` preflight before exporting `.stl`.
+- **Scene Hygiene & Handoff:** Organize collections, standardize object naming, check external texture/font/library paths, and save versioned `.blend` checkpoints (`_v001`, `_v002`, ...) without overwriting work.
+- **Physics, Animation & Rig Preflight:** Catch scale mismatches, paper-thin effectors, missing frames, or unsaved relative cache paths before manual baking, rigging, or sequence renders.
+
+| User Group | Primary Value |
+|---|---|
+| **Indie Game Developers** | Fast blockouts, UV/manifold audits, `GAME_EXPORT` checks, and verified `GLB`/`FBX` exports. |
+| **Product & E-Commerce Artists** | Studio lighting rigs, multi-camera layouts, shader variants, transparent `PNG` cutouts, and `AgX` lookdev. |
+| **3D Printing & Makers** | Automated watertight manifold audits, normal repair, and verified `STL` output. |
+| **Technical Artists & Studios** | Strict schema boundaries, Outliner/naming hygiene, dependency audits, and zero arbitrary script execution. |
+| **Educators & Learners** | Repeatable step-by-step workflows with explicit parameter ranges, failure modes, and manual fallback guidance. |
+
 ## What It Does / Does Not Do
 
 - **Does:** Inspect scenes, build/transform primitives, manage modifiers, audit meshes/UVs, unwrap/pack UVs, configure Principled materials & textures, set cameras/lights/keyframes, run preflight audits, save versioned `.blend` checkpoints, render approved stills, and export `GLB`/`GLTF`/`FBX`/`STL`/`USD`.
